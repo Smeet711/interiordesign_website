@@ -1,0 +1,224 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-whatsapp: var(--whatsapp);
+  --color-instagram-1: var(--instagram-1);
+  --color-instagram-2: var(--instagram-2);
+  --color-instagram-3: var(--instagram-3);
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1.25rem;
+
+  --background: oklch(0.99 0.005 80);
+  --foreground: oklch(0.18 0.02 30);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 30);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 30);
+
+  /* Warm terracotta primary */
+  --primary: oklch(0.55 0.15 35);
+  --primary-foreground: oklch(0.99 0.005 80);
+
+  --secondary: oklch(0.96 0.015 70);
+  --secondary-foreground: oklch(0.25 0.03 35);
+
+  --muted: oklch(0.96 0.01 70);
+  --muted-foreground: oklch(0.5 0.02 40);
+
+  --accent: oklch(0.92 0.05 80);
+  --accent-foreground: oklch(0.25 0.03 35);
+
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.93 0.01 70);
+  --input: oklch(0.93 0.01 70);
+  --ring: oklch(0.55 0.15 35);
+
+  --whatsapp: oklch(0.7 0.18 145);
+  --instagram-1: oklch(0.65 0.22 25);
+  --instagram-2: oklch(0.6 0.25 340);
+  --instagram-3: oklch(0.7 0.18 60);
+
+  /* Gradients */
+  --gradient-hero: radial-gradient(
+      ellipse at top left,
+      oklch(0.95 0.05 60 / 0.8),
+      transparent 50%
+    ),
+    radial-gradient(ellipse at bottom right, oklch(0.92 0.06 25 / 0.6), transparent 50%),
+    linear-gradient(180deg, oklch(0.99 0.005 80), oklch(0.97 0.015 65));
+  --gradient-instagram: linear-gradient(
+    135deg,
+    oklch(0.7 0.18 60),
+    oklch(0.65 0.22 25),
+    oklch(0.6 0.25 340)
+  );
+  --gradient-warm: linear-gradient(135deg, oklch(0.6 0.16 40), oklch(0.7 0.14 55));
+  --gradient-glass: linear-gradient(
+    135deg,
+    oklch(1 0 0 / 0.7),
+    oklch(1 0 0 / 0.3)
+  );
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px -4px oklch(0.4 0.05 35 / 0.08);
+  --shadow-card: 0 10px 40px -10px oklch(0.4 0.05 35 / 0.15);
+  --shadow-float: 0 20px 60px -15px oklch(0.55 0.15 35 / 0.25);
+  --shadow-glow: 0 0 40px oklch(0.6 0.2 35 / 0.3);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid oklch(1 0 0 / 0.4);
+  }
+
+  .glass-dark {
+    background: oklch(0.18 0.02 30 / 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid oklch(1 0 0 / 0.1);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-instagram {
+    background: var(--gradient-instagram);
+  }
+
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .text-gradient-warm {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-instagram {
+    background: var(--gradient-instagram);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-float {
+    box-shadow: var(--shadow-float);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(0.95); opacity: 1; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+  .animate-pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      oklch(0.94 0.01 70) 0%,
+      oklch(0.98 0.01 70) 50%,
+      oklch(0.94 0.01 70) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
